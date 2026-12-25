@@ -1,99 +1,57 @@
-# OpenMySet
+<p align="center">
+  <a href="https://github.com/engrtarun/OpenMySet">
+    <picture>
+      <source srcset=".github/assets/logo-dark.png" media="(prefers-color-scheme: dark)">
+      <source srcset=".github/assets/logo-light.png" media="(prefers-color-scheme: light)">
+      <img src=".github/assets/logo-light.png" alt="OpenMySet logo" width="480">
+    </picture>
+  </a>
+</p>
+<p align="center">The Foundation Behind Every Project.</p>
+<p align="center">
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/engrtarun/OpenMySet?style=flat-square&label=license" /></a>
+  <a href="https://github.com/engrtarun/OpenMySet/actions/workflows/issue-label-gate.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenMySet/issue-label-gate.yml?style=flat-square" /></a>
+  <a href="package.json"><img alt="Node" src="https://img.shields.io/badge/node-22%2B-3C873A?style=flat-square&logo=nodedotjs&logoColor=white" /></a>
+</p>
 
-Reusable **issue-first GitHub workflow kit** extracted and generalized from
-`engrtarun/tott`. It gives new and existing projects the same enforcement:
-tracked issues with a type, orthogonal label facets and a milestone; conventional
-branches and commits; a narrative PR template; repo-local agent skills; and a
-required **Issue & label gate** check driven by unit-tested code.
+---
 
-## What is included
-
-| Path | Purpose |
-| --- | --- |
-| `AGENTS.md` | Mandatory agent contract: no issue, no work. Wrapped in markers for safe downstream injection. |
-| `CONTRIBUTING.md` | Contributor quick start for the issue → branch → PR → evidence flow. |
-| `docs/GITHUB_ISSUES_WORKFLOW.md` | Full contract, label policy, CLI examples, gate rules, ruleset setup. |
-| `.github/ISSUE_TEMPLATE/` | Bug, Feature and Task forms; blank issues disabled. |
-| `.github/pull_request_template.md` | Narrative PR template with issue, labels, verification and risk sections. |
-| `.github/copilot-instructions.md` | Compact agent/Copilot rule block, wrapped in markers for safe updates. |
-| `.github/workflows/issue-label-gate.yml` | Required PR check running the trusted base-branch validator. |
-| `.github/scripts/validate-pr-governance.mjs` | Repo-agnostic validator used by the gate. |
-| `.opencode/skill/` | MIT-attributed `github-issues`, `conventional-branch` and `commit-message-storyteller` skills. |
-| `config/labels.json` | Generic label catalog (`type/*`, `area/*`, `status/*`, `priority/*`, `severity:*`, context labels). |
-| `scripts/apply-workflow.mjs` | Copies/syncs the kit into any target repo. |
-| `scripts/sync-labels.mjs` | Creates or updates the generic label catalog with `gh`. |
-| `scripts/setup-ruleset.mjs` | Creates or updates the required-check branch ruleset with `gh`. |
-| `tests/issue-workflow/pr-governance.test.mjs` | Unit tests for the validator. |
-
-No application code, catalogs, media, runtime state or secrets from TOTT are
-included.
-
-## Use it in an upcoming project
-
-### Existing project
+### Installation
 
 ```bash
 git clone https://github.com/engrtarun/OpenMySet.git
 node OpenMySet/scripts/apply-workflow.mjs --target ../my-project --repo owner/my-project
 ```
 
-- `--repo` is inferred from the target's `origin` remote when omitted.
-- Existing files are left alone by default. Add `--force` to update the
-  kit-owned templates/workflow/skills/docs/tests/scripts.
-- `AGENTS.md` and `.github/copilot-instructions.md` are injected/updated between
-  `<!-- BEGIN:issue-first-workflow -->` and
-  `<!-- END:issue-first-workflow -->` markers, preserving project-specific
-  instructions outside the block.
-- The script prints next steps: sync labels, enable issue types (`Bug`,
-  `Feature`, `Task`), create a milestone, commit on a branch, and open a tracked
-  PR.
+> [!TIP]
+> Existing files are kept unless you pass `--force`. `AGENTS.md` and `.github/copilot-instructions.md` are merged between the `issue-first-workflow` markers, so project-specific instructions stay intact.
 
-From the project root after syncing:
+After the workflow lands on `main`, finish setup from the project root:
 
 ```bash
 node scripts/sync-labels.mjs --repo owner/my-project
-# after the workflow is merged to main:
 node scripts/setup-ruleset.mjs --repo owner/my-project
 ```
 
-### New project from scratch
+### What's included
 
-Fork or clone OpenMySet as the starting point, or apply the kit as above right
-after `git init`. If you fork/clone it, add OpenMySet as an upstream remote to
-receive future kit improvements:
+- **Issue forms and PR template** — structured Bug / Feature / Task intake with blank issues disabled.
+- **Required `Issue & label gate`** — checks the linked open issue, its type, a milestone, valid label facets, and the 8-label limit.
+- **Setup scripts** — `apply-workflow.mjs` syncs the kit into any repo; `sync-labels.mjs` and `setup-ruleset.mjs` finish the job with `gh`.
+- **Agent skills** — `github-issues`, `conventional-branch`, and `commit-message-storyteller` under [`.opencode/skill/`](.opencode/skill/README.md).
 
-```bash
-git remote add upstream https://github.com/engrtarun/OpenMySet.git
-git fetch upstream
-git merge upstream/main
-```
+### Agents
 
-If you use the apply script instead, treat OpenMySet as the upstream template
-source and re-run `apply-workflow.mjs --force` after pulling the latest kit.
+Coding agents start with [`AGENTS.md`](AGENTS.md), the mandatory "no issue, no work" contract. `apply-workflow.mjs` injects it into any adopting project alongside the repo-local skills for issue tracking, branch naming, and commit storytelling.
 
-## Keep an adopting project up to date
+### Documentation
 
-1. `git -C OpenMySet pull --ff-only`
-2. `node OpenMySet/scripts/apply-workflow.mjs --target ../my-project --force`
-3. Review the diff, run the validator tests (`node --test tests/issue-workflow/pr-governance.test.mjs` in the project), and ship the update through a tracked issue + PR.
+For the full contract, label policy, CLI examples, gate rules, and ruleset setup, [**head over to the workflow docs**](docs/GITHUB_ISSUES_WORKFLOW.md).
 
-The gate, validator, issue forms, PR template, skills and label catalog live in
-this repo as the single source of truth, so improvements flow to every project
-that syncs them.
+### Contributing
 
-## Verify this kit
+If you're interested in contributing to OpenMySet, please read our [contributing docs](./CONTRIBUTING.md) before submitting a pull request. Run `npm test` and `npm run check` (Node 22+) before you push.
 
-Requires Node 22+ (Node 24 recommended) and the `gh` CLI for GitHub scripts.
+---
 
-```bash
-npm test
-npm run check
-```
-
-## How the gate behaves
-
-The required **Issue & label gate** check fails a ready PR when it has no linked
-open same-repository issue, the linked issue lacks a GitHub issue type, neither
-the issue nor PR has a milestone, label facets are missing/invalid, or there are
-more than 8 labels. Draft PRs are skipped until marked ready for review. See
-[`docs/GITHUB_ISSUES_WORKFLOW.md`](docs/GITHUB_ISSUES_WORKFLOW.md) for details.
+**Join our community** [Instagram](https://instagram.com/engrtarundilwal) | [X.com](https://twitter.com/engrtarundilwal) | [LinkedIn](https://www.linkedin.com/company/engrtarundilwal/) | [YouTube](https://www.youtube.com/channel/UCXRpzdti0tmOYY_CUUCL3KA) | [WhatsApp](https://whatsapp.com/channel/0029VbDV0Yw1Hspuztrj1Q3i)
