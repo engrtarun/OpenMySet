@@ -76,6 +76,13 @@ The repository ships MIT-licensed skills adapted/vendored from
 See [`AGENTS.md`](AGENTS.md) and [`.opencode/skill/README.md`](.opencode/skill/README.md)
 for how agents must pair them with the issue-first rule.
 
+## Translations
+
+The README ships in 23 languages. If you add or edit a translation, follow
+[`docs/TRANSLATIONS.md`](docs/TRANSLATIONS.md): `config/languages.json` is the
+single source of truth for the language bar, and the `README multi-language
+lint` workflow validates every README on each PR.
+
 ## Security and hygiene
 
 - Never paste API keys, tokens, cookies, `.env` values, or private user data

@@ -4,7 +4,7 @@
   "private": true,
   "description": "Reusable issue-first GitHub workflow kit: templates, skills, label catalog and PR governance gate",
   "scripts": {
-    "test": "node --test tests/issue-workflow/pr-governance.test.mjs",
-    "check": "node --check .github/scripts/validate-pr-governance.mjs && node --check scripts/apply-workflow.mjs && node --check scripts/sync-labels.mjs && node --check scripts/setup-ruleset.mjs"
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "check": "node --check .github/scripts/validate-pr-governance.mjs && node --check scripts/apply-workflow.mjs && node --check scripts/sync-labels.mjs && node --check scripts/setup-ruleset.mjs && node --check scripts/check-readmes.mjs"
   }
 }
