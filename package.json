@@ -1,0 +1,10 @@
+{
+  "name": "openmyset-issue-workflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reusable issue-first GitHub workflow kit: templates, skills, label catalog and PR governance gate",
+  "scripts": {
+    "test": "node --test tests/issue-workflow/pr-governance.test.mjs",
+    "check": "node --check .github/scripts/validate-pr-governance.mjs && node --check scripts/apply-workflow.mjs && node --check scripts/sync-labels.mjs && node --check scripts/setup-ruleset.mjs"
+  }
+}
