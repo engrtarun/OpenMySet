@@ -66,7 +66,8 @@ node scripts/setup-ruleset.mjs --repo owner/my-project
 - **Issue forms and PR template** — structured Bug / Feature / Task intake with blank issues disabled.
 - **Required `Issue & label gate`** — checks the linked open issue, its type, a milestone, valid label facets, and the 8-label limit.
 - **Setup scripts** — `apply-workflow.mjs` syncs the kit into any repo; `sync-labels.mjs` and `setup-ruleset.mjs` finish the job with `gh`.
-- **Agent skills** — `github-issues`, `conventional-branch`, and `commit-message-storyteller` under [`.opencode/skill/`](.opencode/skill/README.md).
+- **Agent skills** - `github-issues`, `conventional-branch`, and `commit-message-storyteller` under [`.opencode/skill/`](.opencode/skill/README.md).
+- **AI usage optimization stack** - `apply-ai-stack.mjs` adds an `AGENTS.md` block, the `ponytail` / `caveman` / `ai-usage-stack` skills and `.gitignore` rules; setup notes for CodeGraph, RTK, Caveman, billion-context and Ponytail live in `docs/AI_USAGE_OPTIMIZATION.md`.
 
 ### Agents
 

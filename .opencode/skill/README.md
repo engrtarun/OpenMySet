@@ -12,6 +12,9 @@ OpenMySet.
 | [`github-issues`](github-issues/SKILL.md) | Adapted from `github/awesome-copilot` (MIT) | Search, create, triage, label, assign milestones, link, and close GitHub issues in this repository |
 | [`commit-message-storyteller`](commit-message-storyteller/SKILL.md) | Vendored from `github/awesome-copilot` (MIT) | Write Conventional Commits and PR narratives that explain **why**, not just what changed |
 | [`conventional-branch`](conventional-branch/SKILL.md) | Vendored from `github/awesome-copilot` (MIT) | Create and validate branch names following the Conventional Branch specification |
+| [`ai-usage-stack`](ai-usage-stack/SKILL.md) | Original to OpenMySet | Token-saving order of operations: CodeGraph, RTK, Ponytail, Caveman, billion-context, compaction |
+| [`ponytail`](ponytail/SKILL.md) | Vendored from `DietrichGebert/ponytail` (MIT) | Smallest complete code change; no unrequested abstractions |
+| [`caveman`](caveman/SKILL.md) | Vendored from `JuliusBrussee/caveman` (Apache-2.0) | Terse replies with technical payload kept verbatim |
 
 ## Mandatory pairing
 
@@ -27,7 +30,10 @@ Before any work in this repository:
 
 ## Attribution
 
-All three skills are derived from
+`github-issues`, `commit-message-storyteller` and `conventional-branch` are
+derived from
 [`github/awesome-copilot`](https://github.com/github/awesome-copilot) at commit
-`72b50b3a8e3730d0d4f715cb8202740894414f74` under the MIT License. See each
-skill's `ATTRIBUTION.md` and `LICENSE` for details.
+`72b50b3a8e3730d0d4f715cb8202740894414f74` under the MIT License.
+`ponytail` is vendored from `DietrichGebert/ponytail` under MIT and `caveman`
+from `JuliusBrussee/caveman` under Apache-2.0; `ai-usage-stack` is original to
+OpenMySet. See each skill's `ATTRIBUTION.md` and license files for details.
