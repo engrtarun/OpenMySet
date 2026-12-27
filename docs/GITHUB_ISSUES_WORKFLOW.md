@@ -262,6 +262,14 @@ node scripts/setup-ruleset.mjs --repo owner/my-project
 markers are preserved. Re-run `apply-workflow.mjs --force` after pulling
 OpenMySet updates to keep downstream copies current.
 
+The `Issue & label gate` workflow normally runs the validator checked out from
+the base branch (`main`), so a PR cannot weaken its own check. On the very first
+rollout PR the validator does not exist on `main` yet: for that one run the
+workflow fetches `HEAD_SHA` and extracts only
+`.github/scripts/validate-pr-governance.mjs` from the PR head. Once the rollout
+PR merges, every later PR runs the trusted base-branch copy again. Enable the
+ruleset with `setup-ruleset.mjs` only after the rollout PR has merged.
+
 ## 8. Sources
 
 - [GitHub Docs — Linking a pull request to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)
